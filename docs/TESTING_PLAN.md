@@ -1,195 +1,128 @@
-# PanamaMatrix – Testing and Performance Plan
+@'
+# PanamaMatrix – Testing Plan
 
-## 1. Project Overview
+## 1. Introduction
 
-**Project Name:** PanamaMatrix – Off-Heap Quantitative Pricing Engine  
-**Technology Stack:** Java 21, Maven, JUnit 5, JMH, JaCoCo  
-**Testing Responsibility:** Member 4 – Testing, Performance and Documentation
+This document describes the testing strategy for the PanamaMatrix project, an off-heap quantitative pricing engine.
 
-### Objective
+The purpose of testing is to verify correctness, reliability, memory safety, and performance of the application.
 
-The objective of the testing process is to verify the correctness, reliability, and performance of the quantitative pricing engine and off-heap memory management components.
+Testing will be performed at different levels, including unit testing, integration testing, boundary testing, negative testing, and performance benchmarking.
 
-Testing will be performed at unit, integration, and performance levels as the project modules become available.
+## 2. Testing Objectives
 
-## 2. Testing Strategy
+- Verify the correctness of pricing calculations.
+- Validate off-heap memory allocation and deallocation.
+- Ensure correct memory access and prevent invalid memory operations.
+- Verify integration between the pricing engine and off-heap memory modules.
+- Identify edge cases and unexpected inputs.
+- Measure application performance using JMH.
+- Maintain code quality through automated tests and code coverage reports.
 
-### 2.1 Unit Testing
+## 3. Testing Tools and Technologies
 
-JUnit 5 will be used to validate individual components.
+| Tool / Technology | Purpose |
+|---|---|
+| Java 21 | Programming language |
+| Maven 3.10.3 | Build and dependency management |
+| JUnit 5 | Unit testing |
+| JaCoCo 0.8.14 | Code coverage measurement |
+| JMH 1.37 | Performance benchmarking |
+| Git and GitHub | Version control and collaboration |
+
+## 4. Testing Strategy
+
+### 4.1 Unit Testing
+
+Unit testing verifies individual classes and methods independently.
 
 Planned test areas:
+- Pricing calculation methods.
+- Input validation.
+- Off-heap memory allocation.
+- Off-heap memory read and write operations.
+- Memory cleanup and deallocation.
+- Exception handling.
 
-- Quantitative pricing calculations.
-- Input validation and invalid inputs.
-- Boundary and edge cases.
-- Exception and error handling.
-- Off-heap memory allocation and deallocation.
-- Memory access and resource cleanup.
+JUnit 5 will be used to implement and execute unit tests.
 
-### 2.2 Integration Testing
+### 4.2 Integration Testing
 
-Integration testing will verify that the pricing engine and off-heap memory components work correctly together.
+Integration testing verifies that different project modules work together correctly.
+
+Planned integration scenarios:
+- Pricing engine integration with off-heap memory management.
+- Correct transfer of pricing data between modules.
+- Validation of memory access during pricing operations.
+- Verification of resource cleanup after processing.
+
+Integration tests will be completed after the team modules are integrated.
+
+### 4.3 Boundary Testing
+
+Boundary testing checks behavior at minimum, maximum, and edge-case input values.
 
 Planned scenarios:
+- Empty input.
+- Single pricing record.
+- Large input batches.
+- Zero values.
+- Negative or invalid values, where applicable.
+- Maximum supported input size.
 
-- Pricing calculations using the integrated application.
-- Correct interaction between project modules.
-- Handling invalid data across module boundaries.
-- Resource cleanup after operations.
+### 4.4 Negative Testing
 
-**Status:** Pending module integration.
+Negative testing verifies that the application handles invalid operations safely.
 
-### 2.3 Negative and Boundary Testing
-
-The following scenarios will be considered:
-
-- Null or invalid input values.
-- Zero and negative values where applicable.
-- Empty input data.
-- Large input values.
+Planned scenarios:
+- Invalid pricing inputs.
 - Invalid memory access.
-- Repeated allocation and release operations.
+- Access after memory deallocation.
+- Repeated cleanup operations.
+- Unexpected or unsupported input values.
 
-Expected behavior will be finalized according to the actual module APIs and requirements.
+Expected behavior and exception handling will be verified against the final implementation.
 
-## 3. Performance Testing
+## 5. Performance Testing
 
-JMH (Java Microbenchmark Harness) will be used to measure the execution performance of selected operations.
+Java Microbenchmark Harness (JMH) is used to measure performance.
 
-### Planned Benchmarks
+The initial benchmark setup includes:
+- Baseline arithmetic calculation.
+- Synthetic batch pricing calculation.
+- Different input sizes.
+- Average execution time.
+- Throughput measurement.
 
-- Pricing calculation execution time.
-- Off-heap memory allocation and access.
-- Memory cleanup operations.
-- Performance comparison across different input sizes.
+### 5.1 Benchmark Configuration
 
-### Benchmark Methodology
-
-- Use warm-up iterations before measurement.
-- Use multiple measurement iterations.
-- Use separate benchmark forks where appropriate.
-- Record execution time and relevant performance metrics.
-- Compare results using consistent test conditions.
-
-**Current Benchmark:** A basic arithmetic baseline benchmark has been implemented and executed successfully.
-
-**Important:** The arithmetic baseline is only a benchmark setup verification. It does not represent actual pricing-engine or off-heap performance.
-
-## 4. Code Coverage
-
-JaCoCo will be used to measure test coverage.
-
-Coverage analysis will help identify:
-
-- Executed and unexecuted instructions.
-- Untested code paths.
-- Areas requiring additional test cases.
-
-The coverage report will be reviewed after running the unit tests.
-
-**Current Status:** Initial application smoke-test coverage report generated. The initial report showed 70% instruction coverage for the currently tested application code. This is not the overall project coverage.
-
-## 5. Testing Tools
-
-| Tool | Purpose |
+| Parameter | Value |
 |---|---|
-| Java 21 | Application development |
-| Maven | Build and test execution |
-| JUnit 5 | Unit testing |
-| JMH | Performance benchmarking |
-| JaCoCo | Code coverage |
-| Mockito | Mocking dependencies when required |
+| JMH Version | 1.37 |
+| Warm-up Iterations | 3 |
+| Measurement Iterations | 5 |
+| Forks | 2 |
+| Warm-up Duration | 1 second |
+| Measurement Duration | 1 second |
+| Input Sizes | 10, 1,000, 100,000 |
+| Benchmark Modes | Average Time and Throughput |
 
-## 6. Test Execution Commands
+### 5.2 Future Performance Tests
 
-Run the following commands from the project root directory.
+After integration, additional benchmarks will cover:
+- Actual pricing engine calculations.
+- Off-heap memory allocation and deallocation.
+- Off-heap memory read and write operations.
+- Heap versus off-heap performance.
+- Large-volume pricing workloads.
 
-### Run Unit Tests
+The initial synthetic benchmark results are documented separately in `BENCHMARK_REPORT.md`.
 
-```bash
+## 6. Code Coverage
+
+JaCoCo is configured to generate code coverage reports.
+
+The report can be generated using:
+
+```powershell
 mvn clean test
-```
-
-### Generate JaCoCo Coverage Report
-
-```bash
-mvn jacoco:report
-```
-
-Report location:
-
-`target/site/jacoco/index.html`
-
-### Build the Project and Benchmark JAR
-
-```bash
-mvn clean package -DskipTests
-```
-
-### Run the Baseline JMH Benchmark
-
-```bash
-java -jar target/benchmarks.jar baselineArithmetic -wi 1 -i 1 -w 1s -r 1s -f 1
-```
-
-The above command is intended for a quick benchmark smoke test. Longer runs with multiple iterations and forks should be used for meaningful performance analysis.
-
-## 7. Pending Dependencies
-
-The following work depends on the other project modules:
-
-- Quantitative pricing engine implementation.
-- Off-heap memory management implementation.
-- Final project architecture and module integration.
-- Actual pricing and memory performance benchmarks.
-- Module-level and integration test cases.
-
-## 8. Current Implementation Status
-
-| Activity | Status |
-|---|---|
-| Maven project setup | Complete |
-| JUnit 5 configuration | Complete |
-| Initial application test | Passed |
-| JaCoCo configuration | Complete |
-| Initial coverage report | Generated |
-| JMH configuration | Complete |
-| Baseline arithmetic benchmark | Executed |
-| Pricing engine unit tests | Pending integration |
-| Off-heap memory tests | Pending integration |
-| Actual performance comparison | Pending integration |
-| Integration testing | Pending integration |
-
-## 9. Conclusion
-
-The initial testing and performance infrastructure for PanamaMatrix has been established using Maven, JUnit 5, JaCoCo, and JMH.
-
-The next phase will focus on writing module-specific test cases, validating integrated functionality, measuring actual pricing and off-heap performance, and improving overall test coverage.
-
-
-## 10. Initial JMH Benchmark Results
-
-The initial JMH benchmark was executed successfully using Java 21 and JMH 1.37.
-
-### Benchmark Configuration
-- Warm-up iterations: 3
-- Measurement iterations: 5
-- Forks: 2
-- Input sizes: 10, 1,000 and 100,000
-- Benchmark modes: Average Time and Throughput
-
-### Batch Pricing Baseline Results
-
-| Input Size | Average Time (µs/op) | Throughput (ops/µs) |
-|---|---:|---:|
-| 10 | 0.005 | 214.700 |
-| 1,000 | 0.647 | 1.550 |
-| 100,000 | 68.590 | 0.014 |
-
-### Observation
-The batch pricing baseline showed an increase in execution time as the input size increased.
-
-These results represent a synthetic arithmetic benchmark and should not be considered actual pricing-engine or off-heap performance results.
-
-Actual module-level benchmarking will be performed after integration.
