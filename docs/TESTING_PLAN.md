@@ -166,3 +166,30 @@ The following work depends on the other project modules:
 The initial testing and performance infrastructure for PanamaMatrix has been established using Maven, JUnit 5, JaCoCo, and JMH.
 
 The next phase will focus on writing module-specific test cases, validating integrated functionality, measuring actual pricing and off-heap performance, and improving overall test coverage.
+
+
+## 10. Initial JMH Benchmark Results
+
+The initial JMH benchmark was executed successfully using Java 21 and JMH 1.37.
+
+### Benchmark Configuration
+- Warm-up iterations: 3
+- Measurement iterations: 5
+- Forks: 2
+- Input sizes: 10, 1,000 and 100,000
+- Benchmark modes: Average Time and Throughput
+
+### Batch Pricing Baseline Results
+
+| Input Size | Average Time (µs/op) | Throughput (ops/µs) |
+|---|---:|---:|
+| 10 | 0.005 | 214.700 |
+| 1,000 | 0.647 | 1.550 |
+| 100,000 | 68.590 | 0.014 |
+
+### Observation
+The batch pricing baseline showed an increase in execution time as the input size increased.
+
+These results represent a synthetic arithmetic benchmark and should not be considered actual pricing-engine or off-heap performance results.
+
+Actual module-level benchmarking will be performed after integration.
