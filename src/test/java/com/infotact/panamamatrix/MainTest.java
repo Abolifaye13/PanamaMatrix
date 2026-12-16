@@ -4,6 +4,7 @@ import org.junit.jupiter.api.Test;
 import java.io.ByteArrayOutputStream;
 import java.io.PrintStream;
 
+import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 class MainTest {
@@ -24,5 +25,12 @@ class MainTest {
         } finally {
             System.setOut(original);
         }
+    }
+
+    @Test
+    void shouldCreateMainInstance() {
+        Main main = new Main();
+
+        assertNotNull(main);
     }
 }
