@@ -1,4 +1,3 @@
-@'
 # PanamaMatrix – Testing Plan
 
 ## 1. Introduction
@@ -7,7 +6,7 @@ This document describes the testing strategy for the PanamaMatrix project, an of
 
 The purpose of testing is to verify correctness, reliability, memory safety, and performance of the application.
 
-Testing will be performed at different levels, including unit testing, integration testing, boundary testing, negative testing, and performance benchmarking.
+Testing is performed at different levels, including unit testing, integration testing, boundary testing, negative testing, and performance benchmarking.
 
 ## 2. Testing Objectives
 
@@ -36,15 +35,27 @@ Testing will be performed at different levels, including unit testing, integrati
 
 Unit testing verifies individual classes and methods independently.
 
-Planned test areas:
-- Pricing calculation methods.
-- Input validation.
-- Off-heap memory allocation.
-- Off-heap memory read and write operations.
-- Memory cleanup and deallocation.
-- Exception handling.
+Completed test classes:
 
-JUnit 5 will be used to implement and execute unit tests.
+| Test Class | Test Cases | Status |
+|---|---:|---|
+| MainTest | 1 | Passed |
+| MemoryMetricsTest | 5 | Passed |
+| OffHeapMemoryExceptionTest | 4 | Passed |
+| **Total** | **10** | **Passed** |
+
+MemoryMetricsTest covers:
+- Zero total bytes.
+- 50% utilization.
+- 100% utilization.
+- Zero used bytes.
+- Record getters and closed status.
+
+OffHeapMemoryExceptionTest covers:
+- Error code storage.
+- Error code in exception message.
+- Cause preservation.
+- All four supported error codes.
 
 ### 4.2 Integration Testing
 
@@ -56,7 +67,7 @@ Planned integration scenarios:
 - Validation of memory access during pricing operations.
 - Verification of resource cleanup after processing.
 
-Integration tests will be completed after the team modules are integrated.
+These tests remain pending until the pricing engine and actual off-heap memory manager are integrated.
 
 ### 4.3 Boundary Testing
 
@@ -81,7 +92,7 @@ Planned scenarios:
 - Repeated cleanup operations.
 - Unexpected or unsupported input values.
 
-Expected behavior and exception handling will be verified against the final implementation.
+These scenarios will be tested against the final implementation.
 
 ## 5. Performance Testing
 
@@ -122,7 +133,52 @@ The initial synthetic benchmark results are documented separately in `BENCHMARK_
 
 JaCoCo is configured to generate code coverage reports.
 
-The report can be generated using:
+Generate the report using:
 
 ```powershell
 mvn clean test
+```
+
+The HTML report is available at:
+
+`target/site/jacoco/index.html`
+
+## 7. Test Execution
+
+Run all automated tests using:
+
+```powershell
+mvn clean test
+```
+
+## 8. Latest Test Results
+
+Latest verified test execution:
+
+| Metric | Result |
+|---|---:|
+| Total tests | 10 |
+| Passed | 10 |
+| Failures | 0 |
+| Errors | 0 |
+| Skipped | 0 |
+| Build status | BUILD SUCCESS |
+
+The above results were verified on December 17, 2026, before the documentation update.
+
+## 9. Current Limitations
+
+- The actual off-heap memory allocation manager is not yet available in the inspected implementation.
+- Off-heap allocation, read/write, and lifecycle tests are pending.
+- Pricing engine integration tests are pending.
+- Heap versus off-heap performance comparison is pending.
+- Current JMH benchmarks are synthetic baselines and do not represent actual off-heap performance.
+
+## 10. Future Testing Scope
+
+- Add unit tests for the completed pricing engine.
+- Add integration tests after module integration.
+- Test off-heap allocation and memory lifecycle.
+- Benchmark heap versus off-heap operations.
+- Extend negative and boundary test coverage.
+- Update performance reports with actual integrated benchmark results.
