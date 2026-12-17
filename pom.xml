@@ -18,7 +18,6 @@
     </properties>
 
     <dependencies>
-
         <!-- JUnit 5 -->
         <dependency>
             <groupId>org.junit.jupiter</groupId>
@@ -41,7 +40,6 @@
             <version>${jmh.version}</version>
             <scope>provided</scope>
         </dependency>
-
     </dependencies>
 
     <build>
@@ -55,6 +53,11 @@
                 <configuration>
                     <release>21</release>
                     <proc>full</proc>
+                    <compilerArgs>
+                        <arg>--enable-preview</arg>
+                        <arg>--add-modules</arg>
+                        <arg>jdk.incubator.vector</arg>
+                    </compilerArgs>
                     <annotationProcessorPaths>
                         <path>
                             <groupId>org.openjdk.jmh</groupId>
@@ -70,6 +73,9 @@
                 <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-surefire-plugin</artifactId>
                 <version>3.5.2</version>
+                <configuration>
+                    <argLine>@{argLine} --enable-preview --add-modules jdk.incubator.vector</argLine>
+                </configuration>
             </plugin>
 
             <!-- JaCoCo Code Coverage -->
@@ -129,5 +135,4 @@
 
         </plugins>
     </build>
-
 </project>
