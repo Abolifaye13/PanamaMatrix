@@ -1,9 +1,9 @@
 package com.infotact.panamamatrix;
 
 
-import com.infotact.panamamatrix.pricing.BlackScholesModel;
+import com.infotact.panamamatrix.blackscholes.BlackScholesModel;
 import com.infotact.panamamatrix.pricing.PricingInput;
-import com.infotact.panamamatrix.pricing.OptionPricingResult;
+import com.infotact.panamamatrix.blackscholes.OptionPricingResult;
 
 public class Main {
 

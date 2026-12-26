@@ -1,6 +1,6 @@
-import com.infotact.panamamatrix.pricing.BlackScholesModel;
+import com.infotact.panamamatrix.blackscholes.BlackScholesModel;
 import com.infotact.panamamatrix.pricing.PricingInput;
-import com.infotact.panamamatrix.pricing.OptionPricingResult;
+import com.infotact.panamamatrix.blackscholes.OptionPricingResult;
 import org.junit.jupiter.api.Test;
 
 import static org.junit.jupiter.api.Assertions.*;

@@ -1,4 +1,4 @@
-package com.infotact.panamamatrix.pricing;
+package com.infotact.panamamatrix.blackscholes;
 
 public record OptionPricingResult(
         double callPrice,

@@ -1,5 +1,7 @@
-package com.infotact.panamamatrix.pricing;
+package com.infotact.panamamatrix.blackscholes;
 
+
+import com.infotact.panamamatrix.pricing.PricingInput;
 
 public class BlackScholesModel {
 
