@@ -67,7 +67,7 @@ public final class OffHeapPricingProcessor implements AutoCloseable {
 
         for (byte[][] record : encodedRecords) {
             for (byte[] value : record) {
-                segment.set(ValueLayout.JAVA_INT, offset, value.length);
+                segment.set(ValueLayout.JAVA_INT_UNALIGNED, offset, value.length);
                 offset += Integer.BYTES;
 
                 for (byte currentByte : value) {
@@ -83,7 +83,7 @@ public final class OffHeapPricingProcessor implements AutoCloseable {
             BigDecimal[] values = new BigDecimal[3];
 
             for (int field = 0; field < 3; field++) {
-                int length = segment.get(ValueLayout.JAVA_INT, offset);
+                int length = segment.get(ValueLayout.JAVA_INT_UNALIGNED, offset);
                 offset += Integer.BYTES;
 
                 byte[] bytes = new byte[length];
