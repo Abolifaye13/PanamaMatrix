@@ -86,5 +86,37 @@ The Off-Heap Pricing Processor demonstrates:
 
 3\. Retrieval and reconstruction of pricing records.
 
-4\. Processing through
+4\. Processing through the Core Pricing Engine.
+
+5\. Memory usage monitoring and lifecycle management.
+
+
+
+\## 5. Prerequisites
+
+
+
+\- Java 21 installed.
+
+\- Maven 3.x installed.
+
+\- Git installed.
+
+
+
+\*\*Important:\*\* The project uses Java 21 preview features. The `--enable-preview` flag is required when running the demo.
+
+
+
+\## 6. Build and Test
+
+
+
+Run the following command from the project root:
+
+
+
+```powershell
+
+mvn clean verify
 
