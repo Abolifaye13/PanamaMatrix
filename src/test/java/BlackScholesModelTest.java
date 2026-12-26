@@ -1,5 +1,6 @@
-package com.infotact.panamamatrix.pricing;
-
+import com.infotact.panamamatrix.pricing.BlackScholesModel;
+import com.infotact.panamamatrix.pricing.PricingInput;
+import com.infotact.panamamatrix.pricing.OptionPricingResult;
 import org.junit.jupiter.api.Test;
 
 import static org.junit.jupiter.api.Assertions.*;
@@ -19,7 +20,7 @@ class BlackScholesModelTest {
                 0.20
         );
 
-        PricingResult result = model.calculate(input);
+        OptionPricingResult result = model.calculate(input);
 
         assertEquals(10.4506, result.callPrice(), 0.01);
         assertEquals(5.5735, result.putPrice(), 0.01);
@@ -36,7 +37,7 @@ class BlackScholesModelTest {
                 0.20
         );
 
-        PricingResult result = model.calculate(input);
+        OptionPricingResult result = model.calculate(input);
 
         assertEquals(0.35, result.d1(), 0.001);
         assertEquals(0.15, result.d2(), 0.001);

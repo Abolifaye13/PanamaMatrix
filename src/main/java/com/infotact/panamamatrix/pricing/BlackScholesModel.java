@@ -1,9 +1,9 @@
-package pricing;
+package com.infotact.panamamatrix.pricing;
 
 
 public class BlackScholesModel {
 
-    public PricingResult calculate(PricingInput input) {
+    public OptionPricingResult calculate(PricingInput input) {
 
         double S = input.spotPrice();
         double K = input.strikePrice();
@@ -28,7 +28,7 @@ public class BlackScholesModel {
                 K * Math.exp(-r * T) * normalCDF(-d2)
                         - S * normalCDF(-d1);
 
-        return new PricingResult(
+        return new OptionPricingResult(
                 callPrice,
                 putPrice,
                 d1,

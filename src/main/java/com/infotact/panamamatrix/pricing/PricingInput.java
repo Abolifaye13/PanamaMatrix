@@ -1,4 +1,4 @@
-package pricing;
+package com.infotact.panamamatrix.pricing;
 
 public record PricingInput(
         double spotPrice,

@@ -1,6 +1,6 @@
-package pricing;
+package com.infotact.panamamatrix.pricing;
 
-public record PricingResult(
+public record OptionPricingResult(
         double callPrice,
         double putPrice,
         double d1,
