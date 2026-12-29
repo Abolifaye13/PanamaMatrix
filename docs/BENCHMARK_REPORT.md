@@ -120,6 +120,38 @@ Higher values indicate more operations completed per microsecond.
 | Off-heap batch processing | 1,000 | 1.534 |
 | Off-heap batch processing | 100,000 | 0.014 |
 
+
+### 6.3 Focused Allocation Benchmark — Input Size 1,000
+
+A focused allocation benchmark was executed using JMH 1.37 with two forks, three warm-up iterations, and five measurement iterations per fork.
+
+**Results**
+
+| Benchmark | Mode | Score | Unit |
+|---|---|---:|---|
+| Heap allocation | Throughput | 1.299 | ops/µs |
+| Off-heap slab-slice allocation | Throughput | 53.705 | ops/µs |
+| Heap allocation | Average Time | 0.765 | µs/op |
+| Off-heap slab-slice allocation | Average Time | 0.019 | µs/op |
+
+**Benchmark configuration**
+- Input size: 1,000
+- Warm-up: 3 iterations
+- Measurement: 5 iterations
+- Forks: 2
+- Threads: 1
+- JMH version: 1.37
+- JVM: OpenJDK 21.0.13.1
+
+**Interpretation**
+
+The off-heap slab-slice allocation benchmark reported lower average operation time than heap array allocation in this run. However, these operations are not equivalent: heap allocation creates a new array, whereas off-heap allocation reuses an existing native slab through the allocator's reset and slice-allocation mechanism.
+
+Therefore, these measurements demonstrate the behavior of the implemented allocation strategies, not a definitive comparison of fresh heap and native-memory allocation performance.
+
+The raw JMH results are saved in `reports/allocation-benchmark.json`.
+
+
 ## 7. Observations
 
 - Heap allocation latency increases with input size.
