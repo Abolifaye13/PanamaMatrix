@@ -1,3 +1,4 @@
+
 package com.infotact.panamamatrix;
 
 import com.infotact.panamamatrix.pricing.OffHeapPricingProcessor;
@@ -49,12 +50,36 @@ public class PricingDemo {
 
             var metrics = processor.getMemoryMetrics();
 
-            System.out.println("\n3. MEMORY METRICS");
+            System.out.println("\n3. OFF-HEAP MEMORY METRICS");
             System.out.println("------------------------------------------");
-            System.out.println("Total Memory : " + metrics.totalBytes());
-            System.out.println("Used Memory  : " + metrics.usedBytes());
-            System.out.println("Free Memory  : " + metrics.freeBytes());
-            System.out.println("Closed       : " + metrics.closed());
+
+            System.out.println("Total Memory          : "
+                    + metrics.totalBytes() + " bytes");
+
+            System.out.println("Used Memory           : "
+                    + metrics.usedBytes() + " bytes");
+
+            System.out.println("Free Memory           : "
+                    + metrics.freeBytes() + " bytes");
+
+            System.out.println("Memory Utilization    : "
+                    + String.format("%.2f%%",
+                    metrics.utilizationPercent()));
+
+            System.out.println("Successful Allocations: "
+                    + metrics.allocationCount());
+
+            System.out.println("Alignment Padding     : "
+                    + metrics.paddingBytes() + " bytes");
+
+            System.out.println("Peak Memory Usage     : "
+                    + metrics.peakUsedBytes() + " bytes");
+
+            System.out.println("Failed Allocations    : "
+                    + metrics.failedAllocations());
+
+            System.out.println("Closed                : "
+                    + metrics.closed());
         }
 
         System.out.println("\n==========================================");
