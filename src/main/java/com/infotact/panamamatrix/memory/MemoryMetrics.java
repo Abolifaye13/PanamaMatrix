@@ -1,19 +1,41 @@
+
 package com.infotact.panamamatrix.memory;
 
 public record MemoryMetrics(
         long totalBytes,
         long usedBytes,
         long freeBytes,
-        boolean closed
+        boolean closed,
+        long allocationCount,
+        long paddingBytes,
+        long peakUsedBytes,
+        long failedAllocations
 ) {
-    public double utilizationPercent() {
 
-        if (totalBytes == 0) {
+    // Backward-compatible constructor
+    public MemoryMetrics(
+            long totalBytes,
+            long usedBytes,
+            long freeBytes,
+            boolean closed
+    ) {
+        this(
+                totalBytes,
+                usedBytes,
+                freeBytes,
+                closed,
+                0,
+                0,
+                usedBytes,
+                0
+        );
+    }
+
+    public double utilizationPercent() {
+        if (totalBytes <= 0) {
             return 0.0;
         }
 
-        double percentage = (usedBytes * 100.0) / totalBytes;
-
-        return percentage;
+        return (usedBytes * 100.0) / totalBytes;
     }
 }

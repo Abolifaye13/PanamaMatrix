@@ -406,4 +406,57 @@ class OffHeapSlabAllocatorTest {
             );
         }
     }
+
+    @Test
+    void shouldTrackSuccessfulAllocationsAndAlignmentPadding() {
+        try (OffHeapSlabAllocator allocator =
+                     new OffHeapSlabAllocator(1024)) {
+
+            allocator.allocate(100);
+            allocator.allocate(64);
+
+            MemoryMetrics metrics = allocator.getMetrics();
+
+            assertEquals(2, metrics.allocationCount());
+            assertEquals(28, metrics.paddingBytes());
+            assertEquals(192, metrics.peakUsedBytes());
+            assertEquals(0, metrics.failedAllocations());
+        }
+    }
+
+    @Test
+    void shouldTrackFailedAllocations() {
+        try (OffHeapSlabAllocator allocator =
+                     new OffHeapSlabAllocator(256)) {
+
+            allocator.allocate(200);
+
+            assertThrows(
+                    OffHeapMemoryException.class,
+                    () -> allocator.allocate(100)
+            );
+
+            MemoryMetrics metrics = allocator.getMetrics();
+
+            assertEquals(1, metrics.allocationCount());
+            assertEquals(1, metrics.failedAllocations());
+        }
+    }
+
+    @Test
+    void shouldPreserveHistoricalMetricsAfterReset() {
+        try (OffHeapSlabAllocator allocator =
+                     new OffHeapSlabAllocator(512)) {
+
+            allocator.allocate(128);
+            allocator.reset();
+
+            MemoryMetrics metrics = allocator.getMetrics();
+
+            assertEquals(0, metrics.usedBytes());
+            assertEquals(1, metrics.allocationCount());
+            assertEquals(128, metrics.peakUsedBytes());
+        }
+    }
+
 }
