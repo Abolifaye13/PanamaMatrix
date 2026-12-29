@@ -50,6 +50,8 @@ public final class MarketTickRingBuffer {
             double ask,
             int symbolId
     ) {
+        validateTick(volume, price, bid, ask, symbolId);
+
         long write = writeCursor.getPlain();
         long read = readCursor.getAcquire();
 
@@ -121,6 +123,59 @@ public final class MarketTickRingBuffer {
                 symbolId
         );
         return true;
+    }
+
+    public int capacity() {
+        return capacity;
+    }
+
+    public long size() {
+        return Math.max(0L, writeCursor.getAcquire() - readCursor.getAcquire());
+    }
+
+    public boolean isEmpty() {
+        return size() == 0L;
+    }
+
+    public long byteSize() {
+        return buffer.byteSize();
+    }
+
+    private static void validateTick(
+            long volume,
+            double price,
+            double bid,
+            double ask,
+            int symbolId
+    ) {
+        if (symbolId < 0) {
+            throw new IllegalArgumentException(
+                    "Symbol ID must be non-negative, got: " + symbolId
+            );
+        }
+        if (volume < 0) {
+            throw new IllegalArgumentException(
+                    "Volume must be non-negative, got: " + volume
+            );
+        }
+
+        validatePositive(price, "Price");
+        validatePositive(bid, "Bid");
+        validatePositive(ask, "Ask");
+
+        if (bid > ask) {
+            throw new IllegalArgumentException(
+                    "Bid cannot exceed ask (bid=" + bid + ", ask=" + ask + ")"
+            );
+        }
+    }
+
+    private static void validatePositive(double value, String fieldName) {
+        if (!Double.isFinite(value) || value <= 0.0) {
+            throw new IllegalArgumentException(
+                    fieldName + " must be a positive finite number, got: " + value
+            );
+        }
     }
 
     @FunctionalInterface
