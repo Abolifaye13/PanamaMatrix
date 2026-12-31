@@ -177,17 +177,4 @@ public final class MarketTickRingBuffer {
             );
         }
     }
-
-    @FunctionalInterface
-    public interface TickHandler {
-        void onTick(
-                long sequence,
-                long timestampNanos,
-                long volume,
-                double price,
-                double bid,
-                double ask,
-                int symbolId
-        );
-    }
 }
